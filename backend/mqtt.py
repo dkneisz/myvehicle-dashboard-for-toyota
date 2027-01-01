@@ -421,6 +421,14 @@ class MqttHandler:
             vehicle_data = self._with_service_forecast(vehicle_data, enabled_sensors)
             vehicle_data = self._with_insights(vehicle_data, enabled_sensors)
 
+            handles.append(
+                client.publish(
+                    f"{base_topic}/vehicle_data",
+                    json.dumps(vehicle_data),
+                    retain=True,
+                )
+            )            
+
             for sensor_key, sensor_meta in SENSOR_DEFINITIONS.items():
                 if not enabled_sensors.get(sensor_key, False):
                     continue
